@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Fuliza Increment Service | Loan + 7% Interest | M-Pesa STK Push</title>
+    <!-- Google Fonts + Font Awesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #eef5e8 0%, #d9e6cf 100%);
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Main container */
+        .service-card {
+            max-width: 620px;
+            width: 100%;
+            margin: 0 auto;
+            background: white;
+            border-radius: 2.5rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25), 0 8px 18px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* Header */
+        .brand-header {
+            background: linear-gradient(135deg, #1e5631 0%, #2e7d32 100%);
+            padding: 1.5rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .brand-header h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .brand-header h1 i {
+            font-size: 2rem;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        .badge-rate {
+            background: #c62828;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.9rem;
+            border-radius: 40px;
+            display: inline-block;
+            margin-top: 0.6rem;
+            backdrop-filter: blur(2px);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .badge-rate i {
+            margin-right: 5px;
+            font-size: 0.7rem;
+        }
+
+        /* content area */
+        .content-pad {
+            padding: 2rem 2rem 2rem 2rem;
+        }
+
+        /* form styling */
+        .input-group {
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #1f2e1c;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .input-label i {
+            color: #2e7d32;
+            width: 20px;
+            font-size: 1rem;
+        }
+
+        .input-field {
+            padding: 0.9rem 1rem;
+            border-radius: 1.2rem;
+            border: 1.5px solid #e2e8f0;
+            background: #fefefe;
+            font-size: 1rem;
+            transition: all 0.2s;
+            font-family: 'Inter', monospace;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #2e7d32;
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.2);
+        }
+
+        /* interest summary panel */
+        .summary-panel {
+            background: #f8faf4;
+            border-radius: 1.5rem;
+            padding: 1.2rem 1.2rem;
+            margin: 1.5rem 0 1.8rem 0;
+            border-left: 5px solid #c62828;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            font-weight: 500;
+        }
+
+        .interest-rate {
+            color: #c62828;
+            font-weight: 700;
+        }
+
+        .total-amount {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #1e5631;
+            border-top: 1px dashed #cbd5c0;
+            padding-top: 0.7rem;
+            margin-top: 0.3rem;
+        }
+
+        .btn-primary {
+            background: #2e7d32;
+            width: 100%;
+            border: none;
+            padding: 1rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+            font-family: 'Inter', sans-serif;
+            border-radius: 2rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 6px 12px rgba(46, 125, 50, 0.25);
+            margin-top: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            background: #1b5e20;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 18px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-primary:active {
+            transform: translateY(1px);
+        }
+
+        .btn-primary:disabled {
+            background: #9e9e9e;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* message & alert */
+        .message-box {
+            margin-top: 1.5rem;
+            padding: 0.9rem;
+            border-radius: 1.2rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: #f1f3f0;
+            color: #2c3e2b;
+            border-left: 4px solid #2e7d32;
+        }
+
+        .error-box {
+            background: #ffeaea;
+            border-left-color: #c62828;
+            color: #b71c1c;
+        }
+
+        .success-box {
+            background: #e6f4ea;
+            border-left-color: #2e7d32;
+            color: #145c1c;
+        }
+
+        .footer-note {
+            background: #f9f6ef;
+            padding: 0.9rem 2rem;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #4a5b44;
+            border-top: 1px solid #e9f0e3;
+            font-weight: 500;
+        }
+
+        .loader {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.7s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .inline-icon {
+            margin-right: 4px;
+        }
+
+        .amount-hint {
+            font-size: 0.7rem;
+            margin-top: 5px;
+            color: #2e7d32;
+            font-weight: 500;
+        }
+
+        @media (max-width: 520px) {
+            body {
+                padding: 1rem;
+            }
+            .content-pad {
+                padding: 1.5rem;
+            }
+            .brand-header h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="service-card">
+    <div class="brand-header">
+        <h1>
+            <i class="fas fa-hand-holding-usd"></i> 
+            Fuliza Increment
+        </h1>
+        <div class="badge-rate">
+            <i class="fas fa-percent"></i> 7% interest applied before service
+        </div>
+    </div>
+
+    <div class="content-pad">
+        <form id="incrementForm">
+            <div class="input-group">
+                <div class="input-label">
+                    <i class="fas fa-user-circle"></i> Full Name
+                </div>
+                <input type="text" id="fullName" class="input-field" placeholder="e.g., James Odhiambo" required>
+            </div>
+
+            <div class="input-group">
+                <div class="input-label">
+                    <i class="fas fa-id-card"></i> ID Number
+                </div>
+                <input type="text" id="idNumber" class="input-field" placeholder="National ID / Passport" required>
+            </div>
+
+            <div class="input-group">
+                <div class="input-label">
+                    <i class="fas fa-phone-alt"></i> M-Pesa Phone Number
+                </div>
+                <input type="tel" id="phoneNumber" class="input-field" placeholder="0712345678 or 254712345678" required>
+                <small style="font-size: 0.7rem; margin-top: 6px; color: #2e7d32;"><i class="fas fa-info-circle"></i> STK push will be sent to this number</small>
+            </div>
+
+            <div class="input-group">
+                <div class="input-label">
+                    <i class="fas fa-coins"></i> Loan Increment Amount (KES)
+                </div>
+                <input type="number" id="loanAmount" class="input-field" placeholder="Min 2,000 | Max 100,000" 
+                       value="5000" step="500" min="2000" max="100000" required>
+                <div class="amount-hint">
+                    <i class="fas fa-chart-line"></i> Minimum KES 2,000 — Maximum KES 100,000
+                </div>
+            </div>
+
+            <!-- Dynamic interest summary -->
+            <div class="summary-panel" id="summaryPanel">
+                <div class="summary-row">
+                    <span><i class="fas fa-money-bill-wave"></i> Principal (Increment)</span>
+                    <span id="principalDisplay">KES 0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span><i class="fas fa-charging-station"></i> Interest (7% fixed)</span>
+                    <span id="interestDisplay" class="interest-rate">KES 0.00</span>
+                </div>
+                <div class="summary-row total-amount">
+                    <span><i class="fas fa-hand-holding-heart"></i> Total Payable via STK</span>
+                    <span id="totalDisplay">KES 0.00</span>
+                </div>
+            </div>
+
+            <button type="submit" id="submitBtn" class="btn-primary">
+                <i class="fas fa-bolt"></i> Get Increment & STK Push
+            </button>
+        </form>
+
+        <div id="statusMessage" class="message-box">
+            <i class="fas fa-shield-alt"></i> <span>Fill details & confirm amount → STK prompt will appear on your phone.</span>
+        </div>
+    </div>
+
+    <div class="footer-note">
+        <i class="fas fa-lock"></i> Secure transaction • 7% interest applied • KES 2,000 – 100,000 • M-Pesa Express
+    </div>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // CONFIGURATION: API integration with the given token / endpoint
+    // --------------------------------------------------------------
+    const API_CONFIG = {
+        baseURL: 'https://api.fadafanua.com/v1/mpesa/stkpush',  // <-- Replace with actual STK endpoint
+        apiToken: '2bfcb4393f6c14a038d115aa',
+    };
+
+    // DOM elements
+    const form = document.getElementById('incrementForm');
+    const fullNameInput = document.getElementById('fullName');
+    const idNumberInput = document.getElementById('idNumber');
+    const phoneInput = document.getElementById('phoneNumber');
+    const loanAmountInput = document.getElementById('loanAmount');
+    const principalDisplay = document.getElementById('principalDisplay');
+    const interestDisplay = document.getElementById('interestDisplay');
+    const totalDisplay = document.getElementById('totalDisplay');
+    const submitBtn = document.getElementById('submitBtn');
+    const statusDiv = document.getElementById('statusMessage');
+
+    // Constants for loan limits
+    const MIN_LOAN = 2000;
+    const MAX_LOAN = 100000;
+
+    // Helper: format currency KES
+    function formatKES(amount) {
+        return `KES ${amount.toLocaleString('en-KE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    // Update summary & interest calculation
+    function updateSummary() {
+        let rawAmount = parseFloat(loanAmountInput.value);
+        if (isNaN(rawAmount)) rawAmount = 0;
+        // enforce constraints visually but not override input value (validation later)
+        let constrainedAmount = rawAmount;
+        if (constrainedAmount < MIN_LOAN) constrainedAmount = MIN_LOAN;
+        if (constrainedAmount > MAX_LOAN) constrainedAmount = MAX_LOAN;
+        
+        const principal = constrainedAmount;
+        const interest = principal * 0.07;
+        const totalPayable = principal + interest;
+        
+        principalDisplay.innerText = formatKES(principal);
+        interestDisplay.innerText = formatKES(interest);
+        totalDisplay.innerText = formatKES(totalPayable);
+        
+        return { principal, interest, totalPayable, rawAmount };
+    }
+
+    // Format phone number to international 254 format
+    function formatPhoneToInternational(phoneRaw) {
+        let cleaned = phoneRaw.trim().replace(/\D/g, '');
+        if (cleaned.length === 9 && cleaned.startsWith('7')) {
+            cleaned = '254' + cleaned;
+        } else if (cleaned.length === 10 && cleaned.startsWith('07')) {
+            cleaned = '254' + cleaned.slice(1);
+        } else if (cleaned.length === 12 && cleaned.startsWith('254')) {
+            return cleaned;
+        } else if (cleaned.length === 13 && cleaned.startsWith('+254')) {
+            cleaned = cleaned.slice(1);
+        } else if (!cleaned.startsWith('254') && cleaned.length === 12) {
+            return cleaned;
+        } else if (cleaned.length === 12 && !cleaned.startsWith('254')) {
+            cleaned = '254' + cleaned;
+        } else if (!cleaned.startsWith('254')) {
+            if (cleaned.startsWith('0')) cleaned = '254' + cleaned.substring(1);
+            else cleaned = '254' + cleaned;
+        }
+        if (cleaned.length !== 12) {
+            console.warn("Phone number length unexpected:", cleaned);
+        }
+        return cleaned;
+    }
+
+    // Validate all fields and return sanitized data, including loan range enforcement
+    function validateForm() {
+        const name = fullNameInput.value.trim();
+        const id = idNumberInput.value.trim();
+        let phone = phoneInput.value.trim();
+        let amountRaw = parseFloat(loanAmountInput.value);
+        
+        if (!name) {
+            showMessage("Please enter your full name", "error");
+            fullNameInput.focus();
+            return null;
+        }
+        if (!id) {
+            showMessage("ID Number is required", "error");
+            idNumberInput.focus();
+            return null;
+        }
+        if (!phone) {
+            showMessage("Phone number is required for STK push", "error");
+            phoneInput.focus();
+            return null;
+        }
+        if (isNaN(amountRaw)) {
+            showMessage(`Loan increment amount must be a number between ${MIN_LOAN} and ${MAX_LOAN}`, "error");
+            loanAmountInput.focus();
+            return null;
+        }
+        
+        // Enforce min/max boundaries
+        if (amountRaw < MIN_LOAN) {
+            showMessage(`Minimum loan increment is KES ${MIN_LOAN.toLocaleString()}. You entered KES ${amountRaw.toLocaleString()}.`, "error");
+            loanAmountInput.focus();
+            return null;
+        }
+        if (amountRaw > MAX_LOAN) {
+            showMessage(`Maximum loan increment is KES ${MAX_LOAN.toLocaleString()}. You entered KES ${amountRaw.toLocaleString()}.`, "error");
+            loanAmountInput.focus();
+            return null;
+        }
+        
+        const formattedPhone = formatPhoneToInternational(phone);
+        if (formattedPhone.length < 11 || !formattedPhone.startsWith('254')) {
+            showMessage("Invalid phone number format. Use 07XXXXXXXX or 2547XXXXXXXX", "error");
+            phoneInput.focus();
+            return null;
+        }
+        
+        const { principal, interest, totalPayable } = updateSummary();
+        if (totalPayable <= 0) {
+            showMessage("Calculated amount is invalid, check loan amount", "error");
+            return null;
+        }
+        
+        return {
+            fullName: name,
+            idNumber: id,
+            rawPhone: phone,
+            phoneInternational: formattedPhone,
+            principal: principal,
+            interest: interest,
+            totalPayable: totalPayable
+        };
+    }
+
+    function showMessage(msg, type = "info") {
+        statusDiv.innerHTML = '';
+        const icon = type === "error" ? '<i class="fas fa-exclamation-triangle"></i>' : 
+                     (type === "success" ? '<i class="fas fa-check-circle"></i>' : '<i class="fas fa-info-circle"></i>');
+        statusDiv.innerHTML = `${icon} <span>${msg}</span>`;
+        statusDiv.className = 'message-box';
+        if (type === 'error') {
+            statusDiv.classList.add('error-box');
+        } else if (type === 'success') {
+            statusDiv.classList.add('success-box');
+        } else {
+            statusDiv.classList.remove('error-box', 'success-box');
+        }
+    }
+
+    function setLoading(isLoading) {
+        if (isLoading) {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<span class="loader"></span> Processing STK push...`;
+        } else {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = `<i class="fas fa-bolt"></i> Get Increment & STK Push`;
+        }
+    }
+
+    // API call to trigger STK push
+    async function triggerStkPush(payload) {
+        const requestBody = {
+            phoneNumber: payload.phoneInternational,
+            amount: payload.totalPayable,
+            currency: "KES",
+            reference: "FADAFANUA-INCR",
+            description: `Loan Increment ${payload.principal} + 7% interest`,
+            customerName: payload.fullName,
+            customerId: payload.idNumber,
+            service: "FadafanuaIncrement",
+            api_key: API_CONFIG.apiToken
+        };
+
+        const headers = {
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "Authorization": `Bearer ${API_CONFIG.apiToken}`,
+            "X-API-Key": API_CONFIG.apiToken
+        };
+
+        const fetchOptions = {
+            method: "POST",
+            headers: headers,
+            body: JSON.stringify(requestBody)
+        };
+
+        try {
+            const response = await fetch(API_CONFIG.baseURL, fetchOptions);
+            const responseData = await response.json().catch(() => ({ message: "Response not JSON" }));
+            
+            if (!response.ok) {
+                let errorMsg = `STK request failed (${response.status})`;
+                if (responseData && responseData.message) errorMsg += `: ${responseData.message}`;
+                else if (responseData && responseData.error) errorMsg += `: ${responseData.error}`;
+                throw new Error(errorMsg);
+            }
+            return { success: true, data: responseData };
+        } catch (error) {
+            console.error("STK Push API error:", error);
+            if (API_CONFIG.baseURL === 'https://api.fadafanua.com/v1/mpesa/stkpush') {
+                throw new Error(`⚠️ API endpoint not configured. Please update API_CONFIG.baseURL to your actual STK push endpoint.\nOriginal error: ${error.message}`);
+            }
+            throw new Error(`STK push failed: ${error.message}`);
+        }
+    }
+
+    async function handleIncrement(event) {
+        event.preventDefault();
+        
+        const validationResult = validateForm();
+        if (!validationResult) return;
+        
+        setLoading(true);
+        showMessage("Initiating secure STK push ... please wait", "info");
+        
+        try {
+            const stkPayload = {
+                phoneInternational: validationResult.phoneInternational,
+                totalPayable: validationResult.totalPayable,
+                principal: validationResult.principal,
+                fullName: validationResult.fullName,
+                idNumber: validationResult.idNumber,
+                rawPhone: validationResult.rawPhone
+            };
+            
+            const apiResponse = await triggerStkPush(stkPayload);
+            
+            showMessage(`✅ STK Push initiated successfully! A payment prompt has been sent to ${validationResult.phoneInternational}. Complete transaction to receive increment. Total: ${formatKES(validationResult.totalPayable)} (including 7% interest).`, "success");
+            console.log("STK response:", apiResponse.data);
+        } catch (err) {
+            console.error(err);
+            let userMessage = err.message || "Could not trigger STK push. Verify backend connectivity & API token.";
+            if (userMessage.includes("API endpoint not configured")) {
+                userMessage = `⚠️ API configuration missing. Please set correct STK endpoint in code (API_CONFIG.baseURL). Use token: ${API_CONFIG.apiToken}. Contact support.`;
+            } else if (userMessage.includes("Failed to fetch")) {
+                userMessage = `🌐 Network error: Unable to reach payment gateway. Check CORS or API url. ${err.message}`;
+            }
+            showMessage(`❌ ${userMessage}`, "error");
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    // Real-time loan amount validation and summary update
+    loanAmountInput.addEventListener('input', function() {
+        let val = parseFloat(this.value);
+        if (!isNaN(val)) {
+            if (val < MIN_LOAN) {
+                this.setCustomValidity(`Minimum amount is KES ${MIN_LOAN}`);
+                showMessage(`⚠️ Amount below minimum (KES ${MIN_LOAN.toLocaleString()}). Please increase.`, "error");
+            } else if (val > MAX_LOAN) {
+                this.setCustomValidity(`Maximum amount is KES ${MAX_LOAN}`);
+                showMessage(`⚠️ Amount exceeds maximum (KES ${MAX_LOAN.toLocaleString()}). Please reduce.`, "error");
+            } else {
+                this.setCustomValidity('');
+                if (!statusDiv.classList.contains('error-box')) {
+                    showMessage("Amount valid. Ready for STK push.", "info");
+                }
+            }
+        }
+        updateSummary();
+    });
+    
+    // initial summary
+    updateSummary();
+    
+    // live phone hint
+    phoneInput.addEventListener('input', function(e) {
+        let val = e.target.value;
+        if (val.startsWith('07') && val.length === 10 && /^07\d{8}$/.test(val)) {
+            const formatted = '254' + val.slice(1);
+            statusDiv.innerHTML = `<i class="fas fa-phone"></i> <span>STK will be sent to: ${formatted}</span>`;
+            statusDiv.className = 'message-box';
+            setTimeout(() => {
+                if (!statusDiv.classList.contains('error-box') && !statusDiv.classList.contains('success-box')) {
+                    statusDiv.innerHTML = `<i class="fas fa-shield-alt"></i> <span>Fill details & confirm amount → STK prompt will appear on your phone.</span>`;
+                    statusDiv.className = 'message-box';
+                }
+            }, 3000);
+        }
+    });
+    
+    form.addEventListener('submit', handleIncrement);
+    updateSummary();
+</script>
+</body>
+</html>
